@@ -1,0 +1,684 @@
+/* ═══════════════════════════════════════════════════════
+   TRADING ANALYZER - Estilos
+   ═══════════════════════════════════════════════════════ */
+
+:root {
+    --bg-primary: #010409;
+    --bg-secondary: #0d1117;
+    --bg-tertiary: #161b22;
+    --border: #21262d;
+    --border-light: #30363d;
+    --text-primary: #e6edf3;
+    --text-muted: #8b949e;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --purple: #a371f7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+.app {
+    min-height: 100vh;
+    padding: 12px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ── Header ── */
+.header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--blue), var(--green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.tab {
+    padding: 6px 16px;
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+    .tab.active {
+        background: var(--border);
+        color: var(--text-primary);
+        font-weight: 600;
+    }
+
+    .tab:hover {
+        color: var(--text-primary);
+    }
+
+.header-status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-light);
+    display: inline-block;
+}
+
+    .status-dot.live {
+        background: var(--green);
+        animation: pulse 2s infinite;
+    }
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ── Cards ── */
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+/* ── Control Bar ── */
+.control-bar {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.control-group {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.control-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-right: 4px;
+}
+
+.chip {
+    padding: 3px 10px;
+    background: var(--border);
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+    .chip.active {
+        background: #23863622;
+        border-color: var(--green);
+        color: #fff;
+    }
+
+    .chip:hover {
+        border-color: var(--text-muted);
+    }
+
+/* ── Signals Panel ── */
+.signal-hero {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.signal-emoji {
+    font-size: 40px;
+}
+
+.signal-overall {
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.signal-score {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.signal-bar-wrap {
+    flex: 1;
+    min-width: 100px;
+    background: var(--border);
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+}
+
+    .signal-bar-wrap.small {
+        height: 8px;
+    }
+
+.signal-bar {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.signal-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .signal-table th {
+        text-align: left;
+        padding: 10px 8px;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 600;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .signal-table td {
+        padding: 10px 8px;
+        font-size: 13px;
+        border-bottom: 1px solid var(--bg-tertiary);
+    }
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.badge-buy {
+    background: #238636;
+}
+
+.badge-sell {
+    background: #da3633;
+}
+
+.badge-neutral {
+    background: var(--border-light);
+}
+
+/* ── Signal Summary ── */
+.signal-summary {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.signal-summary-label {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ── Patterns & Pivots ── */
+.patterns-section, .pivots-section {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+    .patterns-section h4, .pivots-section h4 {
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+.pattern-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    font-size: 13px;
+}
+
+.pivot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 6px;
+}
+
+.pivot-item {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: monospace;
+    font-weight: 600;
+}
+
+    .pivot-item.sell {
+        background: #da363322;
+        color: var(--red);
+    }
+
+    .pivot-item.buy {
+        background: #23863622;
+        color: var(--green);
+    }
+
+    .pivot-item.neutral {
+        background: var(--border);
+        color: var(--yellow);
+    }
+
+/* ── Data Panel ── */
+.data-panel section {
+    margin-bottom: 4px;
+}
+
+.data-panel h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+.connect-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.select-input {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    outline: none;
+    min-width: 180px;
+}
+
+    .select-input:focus {
+        border-color: var(--blue);
+    }
+
+.btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background: #238636;
+    color: #fff;
+}
+
+    .btn-primary:hover {
+        background: #2ea043;
+    }
+
+.btn-danger {
+    background: #da3633;
+    color: #fff;
+}
+
+    .btn-danger:hover {
+        background: #f85149;
+    }
+
+.btn-secondary {
+    background: var(--border);
+    color: var(--text-primary);
+}
+
+    .btn-secondary:hover {
+        background: var(--border-light);
+    }
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.status-on {
+    color: var(--green);
+}
+
+.status-off {
+    color: var(--text-muted);
+}
+
+.status .status-dot {
+    width: 8px;
+    height: 8px;
+}
+
+.status-on .status-dot {
+    background: var(--green);
+}
+
+.status-off .status-dot {
+    background: var(--border-light);
+}
+
+.error-msg {
+    color: var(--red);
+    font-size: 12px;
+    padding: 6px 10px;
+    background: #f8514922;
+    border-radius: 6px;
+    margin: 8px 0;
+}
+
+.disclaimer {
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+code {
+    background: var(--bg-tertiary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+input[type="file"] {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* ── Status Bar (persistent) ── */
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    flex-wrap: wrap;
+}
+
+.status-bar-left, .status-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.status-bar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+}
+
+.status-bar-text {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.status-bar-tf {
+    color: var(--blue);
+    font-weight: 600;
+    background: rgba(88, 166, 255, 0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.status-bar-price {
+    color: var(--text-primary);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.status-bar-candles {
+    color: var(--text-muted);
+}
+
+.status-bar-source {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.status-bar-source.live {
+    background: rgba(63, 185, 80, 0.15);
+    color: var(--green);
+}
+
+.status-bar-source.demo {
+    background: rgba(139, 148, 158, 0.15);
+    color: var(--text-muted);
+}
+
+.status-bar-source.csv {
+    background: rgba(88, 166, 255, 0.15);
+    color: var(--blue);
+}
+
+.status-bar-error {
+    color: var(--red);
+    font-size: 11px;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ── Signal Context ── */
+.signal-context {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.signal-context-symbol {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.signal-context-tf {
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 12px;
+    background: rgba(88, 166, 255, 0.12);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.signal-context-source {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 10px;
+}
+
+.signal-context-source.live {
+    background: rgba(63, 185, 80, 0.15);
+    color: var(--green);
+}
+
+.signal-context-source.demo {
+    background: rgba(139, 148, 158, 0.15);
+    color: var(--text-muted);
+}
+
+.signal-context-source.csv {
+    background: rgba(88, 166, 255, 0.15);
+    color: var(--blue);
+}
+
+.signal-context-live {
+    background: var(--green);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    animation: pulse 2s infinite;
+}
+
+/* ── Connection status connecting ── */
+.status-connecting {
+    color: var(--yellow);
+}
+
+.status-connecting .status-dot {
+    background: var(--yellow);
+}
+
+/* ── Chart Container ── */
+.chart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ── Indicator Panels ── */
+.indicator-panel {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.indicator-panel-label {
+    position: absolute;
+    top: 6px;
+    left: 10px;
+    z-index: 2;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: rgba(13, 17, 23, 0.75);
+    padding: 2px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .header {
+        gap: 8px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .header-status {
+        display: none;
+    }
+
+    .control-bar {
+        padding: 8px;
+    }
+
+    .signal-hero {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .connect-controls {
+        flex-direction: column;
+    }
+
+    .select-input {
+        width: 100%;
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(where npm:*)",
+      "Bash(cmd //c \"where npm\")",
+      "Bash(export PATH=\"$PATH:/c/Program Files/nodejs:/c/Users/jmont/AppData/Roaming/npm\")",
+      "Bash(npm --version)",
+      "Bash(npx vite:*)",
+      "Bash(python -c \"import reportlab; print\\(reportlab.Version\\)\")",
+      "Bash(pip install:*)",
+      "Bash(python -m pip install reportlab)",
+      "Bash(where python:*)",
+      "Bash(where py:*)",
+      "Bash(cmd //c \"where python\")",
+      "Bash(cmd //c \"where py\")",
+      "Bash(py -m pip install reportlab)",
+      "Bash(py generate_manual.py)",
+      "Bash(py -c \":*)"
+    ]
+  }
+}
