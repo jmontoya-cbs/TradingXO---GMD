@@ -324,7 +324,7 @@ export default function App() {
     return (
         <div className="app">
             <header className="header">
-                <h1 className="logo">Trading Analyzer</h1>
+                <h1 className="logo">Trading GMD</h1>
                 <nav className="tabs">
                     {[
                         ['chart', 'Chart'],
